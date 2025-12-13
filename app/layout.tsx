@@ -26,6 +26,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+    
+    <script 
+      async 
+      src="https://navlens-rho.vercel.app/tracker.js" 
+      data-site-id="9edcd4e0-d5be-476f-ba74-dc0c1289fc63"
+      data-api-key="1f212aa0-05fc-4dc6-9139-ddef1fc32602"
+      data-api-host="https://navlens-rho.vercel.app"
+    ></script>
       <body className={`antialiased`} suppressHydrationWarning>
         <InitialLoader>
           <Navbar />
