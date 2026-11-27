@@ -1,5 +1,4 @@
 import NextImage from "next/image";
-import Link from "next/link";
 import {
   Flame,
   Shield,
@@ -7,417 +6,359 @@ import {
   Wrench,
   Wind,
   CheckCircle,
-  ArrowRight,
+  Check,
+  Play,
+  ScanSearch,
+  Hammer,
 } from "lucide-react";
+import { ButtonLink, PageHeader } from "../components/ui";
+
+const ICON = { className: "h-5 w-5", strokeWidth: 1.75 } as const;
+
+const services = [
+  {
+    id: "hose-reel",
+    title: "Hose Reel Systems",
+    image: "/images/services/hose-reel.jpg",
+    short: "Designed & installed for industrial and commercial applications.",
+    long: [
+      "Hose reel systems provide a controlled reel of hose for fast firefighting response inside buildings. We design systems to meet NFPA standards and local regulations, specifying hose length, diameter and mounting suitable for the building type.",
+      "Installation includes wall-mounted cabinets, pressure testing, and a full commissioning report. We also provide user training so staff know how to access and operate hose reels safely during an emergency.",
+    ],
+    icon: <Flame {...ICON} />,
+  },
+  {
+    id: "hydrant",
+    title: "Fire Hydrant Systems",
+    image: "/images/services/fire-hydrant.jpg",
+    short:
+      "Reliable underground network + hydrants for firefighting readiness.",
+    long: [
+      "Our fire hydrant systems include underground mains, branch lines, hydrant posts and valves designed for optimal flow rates. We model hydraulic performance to ensure adequate pressure and coverage for expected fire scenarios.",
+      "We offer installation, testing (flushing and flow tests), and regular maintenance contracts to keep hydrants operational and compliant with local codes.",
+    ],
+    icon: <Shield {...ICON} />,
+  },
+  {
+    id: "alarm",
+    title: "Fire Alarm Systems",
+    image: "/images/services/fire-alarm.jpg",
+    short: "Conventional & addressable systems for early detection & alert.",
+    long: [
+      "We supply and install both conventional and addressable fire alarm systems. Addressable systems provide precise device-level diagnostics and faster fault isolation, making them ideal for larger or more complex buildings.",
+      "Services include detector selection (optical, heat, multi-sensor), control panel installation, notification appliances, emergency voice alarm systems (EVAS) and integration with building management systems where required.",
+    ],
+    icon: <Bell {...ICON} />,
+  },
+  {
+    id: "refilling",
+    title: "Refilling & New Installation",
+    image: "/images/services/refilling.jpg",
+    short: "Fire extinguisher servicing, refilling and new setup.",
+    long: [
+      "We service and refill handheld extinguishers (ABC, CO₂, water, foam) following manufacturer recommendations and regulatory requirements. Each service includes pressure checks, cylinder inspection, and recharging with certified agents.",
+      "New installations are carried out to suit risk profiles, selecting correct capacities and types for kitchens, electrical rooms, machinery spaces and public areas.",
+    ],
+    icon: <Wrench {...ICON} />,
+  },
+  {
+    id: "flooding",
+    title: "CO₂ & FM200 Flooding Systems",
+    image: "/images/services/co2.jpg",
+    short: "Sensitive-area suppression without collateral damage.",
+    long: [
+      "Clean agent systems such as CO₂ and FM-200 are suitable for server rooms, archives, and other sensitive areas where water would cause unacceptable damage. We design gas distribution networks, cylinders, and control sequences to ensure fast, safe discharge.",
+      "Our services include risk assessment, system design, installation, gas charge, and annual maintenance checks to verify concentrations and integrity.",
+    ],
+    icon: <Wind {...ICON} />,
+  },
+  {
+    id: "blankets",
+    title: "Fire Blankets & Automated Fire Balls",
+    image: "/images/services/fire-ball.jpg",
+    short: "Innovative solutions for smothering fires before they spread.",
+    long: [
+      "Fire blankets are a low-cost, easy-to-use solution for small kitchen fires and personal protection. Automated fire balls are novel devices that self-activate when exposed to flame and can rapidly suppress small localized fires.",
+      "We supply certified fire blankets, demo their correct use, and recommend suitable placements for maximum effectiveness.",
+    ],
+    icon: <CheckCircle {...ICON} />,
+  },
+  {
+    id: "protection-detection",
+    title: "Fire Protection & Detection",
+    image: "/images/services/detect.jpg",
+    short:
+      "Comprehensive measures and systems to prevent, detect, and suppress fires.",
+    long: [
+      "Fire protection and detection services encompass a range of measures and systems aimed at preventing, detecting, and suppressing fires to ensure the safety of people and property. Our comprehensive approach includes risk assessment, system design, and implementation of cutting-edge technology.",
+      "We provide complete solutions including smoke detectors, heat sensors, flame detectors, manual call points, and integrated monitoring systems that work together to provide early warning and rapid response to fire incidents.",
+    ],
+    icon: <ScanSearch {...ICON} />,
+  },
+  {
+    id: "repair",
+    title: "All Items Repair",
+    image: "/images/services/repair.jpg",
+    short: "Expert repair services for all fire safety equipment and systems.",
+    long: [
+      "These repair services typically involve diagnosing the issue, replacing faulty components, fixing damaged parts, and restoring the item to its working condition. Our experienced technicians are equipped to handle repairs for all types of fire safety equipment.",
+      "We offer comprehensive repair services for fire extinguishers, alarm systems, sprinkler systems, hydrant systems, and all associated components. Each repair includes thorough testing and certification to ensure equipment meets safety standards and operates reliably.",
+    ],
+    icon: <Hammer {...ICON} />,
+  },
+];
+
+const included = [
+  "Site survey & risk assessment",
+  "Custom design & specification",
+  "Professional installation and testing",
+  "Commissioning report & certification",
+  "Planned maintenance & emergency support",
+];
+
+const trainingTopics = [
+  "Fire risk awareness & legal responsibilities",
+  "Fire extinguisher types, selection & hands-on use",
+  "Evacuation procedures and assembly point management",
+  "Use of hose reels and hydrant outlets",
+  "Practical drills tailored to your site layout",
+];
 
 export default function ServicesPage() {
-  const services = [
-    {
-      id: "hose-reel",
-      title: "Hose Reel Systems",
-      image: "/images/services/hose-reel.jpg",
-      short: "Designed & installed for industrial and commercial applications.",
-      long: [
-        "Hose reel systems provide a controlled reel of hose for fast firefighting response inside buildings. We design systems to meet NFPA standards and local regulations, specifying hose length, diameter and mounting suitable for the building type.",
-        "Installation includes wall-mounted cabinets, pressure testing, and a full commissioning report. We also provide user training so staff know how to access and operate hose reels safely during an emergency.",
-      ],
-      icon: <Flame className="w-6 h-6 text-red-600" />,
-    },
-    {
-      id: "hydrant",
-      title: "Fire Hydrant Systems",
-      image: "/images/services/fire-hydrant.jpg",
-      short:
-        "Reliable underground network + hydrants for firefighting readiness.",
-      long: [
-        "Our fire hydrant systems include underground mains, branch lines, hydrant posts and valves designed for optimal flow rates. We model hydraulic performance to ensure adequate pressure and coverage for expected fire scenarios.",
-        "We offer installation, testing (flushing and flow tests), and regular maintenance contracts to keep hydrants operational and compliant with local codes.",
-      ],
-      icon: <Shield className="w-6 h-6 text-blue-600" />,
-    },
-    {
-      id: "alarm",
-      title: "Fire Alarm Systems",
-      image: "/images/services/fire-alarm.jpg",
-      short: "Conventional & addressable systems for early detection & alert.",
-      long: [
-        "We supply and install both conventional and addressable fire alarm systems. Addressable systems provide precise device-level diagnostics and faster fault isolation, making them ideal for larger or more complex buildings.",
-        "Services include detector selection (optical, heat, multi-sensor), control panel installation, notification appliances, emergency voice alarm systems (EVAS) and integration with building management systems where required.",
-      ],
-      icon: <Bell className="w-6 h-6 text-orange-500" />,
-    },
-    {
-      id: "refilling",
-      title: "Refilling & New Installation",
-      image: "/images/services/refilling.jpg",
-      short: "Fire extinguisher servicing, refilling and new setup.",
-      long: [
-        "We service and refill handheld extinguishers (ABC, CO₂, water, foam) following manufacturer recommendations and regulatory requirements. Each service includes pressure checks, cylinder inspection, and recharging with certified agents.",
-        "New installations are carried out to suit risk profiles — selecting correct capacities and types for kitchens, electrical rooms, machinery spaces and public areas.",
-      ],
-      icon: <Wrench className="w-6 h-6 text-green-600" />,
-    },
-    {
-      id: "flooding",
-      title: "CO₂ & FM200 Flooding Systems",
-      image: "/images/services/co2.jpg",
-      short: "Sensitive-area suppression without collateral damage.",
-      long: [
-        "Clean agent systems such as CO₂ and FM-200 are suitable for server rooms, archives, and other sensitive areas where water would cause unacceptable damage. We design gas distribution networks, cylinders, and control sequences to ensure fast, safe discharge.",
-        "Our services include risk assessment, system design, installation, gas charge, and annual maintenance checks to verify concentrations and integrity.",
-      ],
-      icon: <Wind className="w-6 h-6 text-cyan-600" />,
-    },
-    {
-      id: "blankets",
-      title: "Fire Blankets & Automated Fire Balls",
-      image: "/images/services/fire-ball.jpg",
-      short: "Innovative solutions for smothering fires before they spread.",
-      long: [
-        "Fire blankets are a low-cost, easy-to-use solution for small kitchen fires and personal protection. Automated fire balls are novel devices that self-activate when exposed to flame and can rapidly suppress small localized fires.",
-        "We supply certified fire blankets, demo their correct use, and recommend suitable placements for maximum effectiveness.",
-      ],
-      icon: <CheckCircle className="w-6 h-6 text-amber-600" />,
-    },
-    {
-      id: "protection-detection",
-      title: "Fire Protection & Detection",
-      image: "/images/services/detect.jpg",
-      short:
-        "Comprehensive measures and systems to prevent, detect, and suppress fires.",
-      long: [
-        "Fire protection and detection services encompass a range of measures and systems aimed at preventing, detecting, and suppressing fires to ensure the safety of people and property. Our comprehensive approach includes risk assessment, system design, and implementation of cutting-edge technology.",
-        "We provide complete solutions including smoke detectors, heat sensors, flame detectors, manual call points, and integrated monitoring systems that work together to provide early warning and rapid response to fire incidents.",
-      ],
-      icon: <Shield className="w-6 h-6 text-purple-600" />,
-    },
-    {
-      id: "repair",
-      title: "All Items Repair",
-      image: "/images/services/repair.jpg",
-      short:
-        "Expert repair services for all fire safety equipment and systems.",
-      long: [
-        "These repair services typically involve diagnosing the issue, replacing faulty components, fixing damaged parts, and restoring the item to its working condition. Our experienced technicians are equipped to handle repairs for all types of fire safety equipment.",
-        "We offer comprehensive repair services for fire extinguishers, alarm systems, sprinkler systems, hydrant systems, and all associated components. Each repair includes thorough testing and certification to ensure equipment meets safety standards and operates reliably.",
-      ],
-      icon: <Wrench className="w-6 h-6 text-indigo-600" />,
-    },
-  ];
-
   return (
-    <main className="min-h-screen bg-background">
-      {/* Hero Section */}
-      <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-900 via-red-900 to-gray-900">
-        <div className="max-w-5xl mx-auto text-center">
-          <div className="bg-white/5 backdrop-blur-sm rounded-2xl md:rounded-3xl p-8 md:p-16 border-2 border-white/10 space-y-6 md:space-y-8 hover:bg-white/10 hover:border-white/20 transition-all duration-500">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white text-balance">
-              Our Services
-            </h1>
-            <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto text-pretty">
-              Comprehensive fire safety solutions tailored to protect your
-              people, property and peace of mind
-            </p>
-          </div>
+    <>
+      <PageHeader
+        crumb="Services"
+        title="Our Services"
+        description="Comprehensive fire safety solutions tailored to protect your people, property and peace of mind"
+      />
+
+      {/* Included with every service */}
+      <section className="border-b border-line bg-surface">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+          <ul className="flex flex-wrap gap-x-8 gap-y-3 text-[15px] text-ink-soft">
+            {included.map((item) => (
+              <li key={item} className="inline-flex items-center gap-2">
+                <Check className="h-4 w-4 text-brand" strokeWidth={2.5} />
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* Services Content */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 bg-white">
-        {/* (Overview removed — details are on this page and in Home) */}
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-12 lg:px-8">
+        {/* Index */}
+        <aside className="hidden lg:col-span-3 lg:block">
+          <nav
+            aria-label="Services on this page"
+            className="sticky top-28 border-l border-line"
+          >
+            <ul className="space-y-1">
+              {services.map((s) => (
+                <li key={s.id}>
+                  <a
+                    href={`#${s.id}`}
+                    className="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-sm text-muted transition-colors hover:border-brand hover:text-ink"
+                  >
+                    {s.title}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a
+                  href="#training"
+                  className="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-sm text-muted transition-colors hover:border-brand hover:text-ink"
+                >
+                  Training Programs
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </aside>
 
-        {/* Detailed sections */}
-        <section className="space-y-12">
+        {/* Detailed services */}
+        <div className="lg:col-span-9">
           {services.map((s, i) => (
-            <div
+            <article
               id={s.id}
               key={s.id}
-              className="grid grid-cols-1 md:grid-cols-2 gap-6 items-center"
+              className={`grid grid-cols-1 gap-8 md:grid-cols-12 ${
+                i === 0 ? "" : "mt-14 border-t border-line pt-14"
+              }`}
             >
-              <div className={`${i % 2 === 0 ? "order-none" : "md:order-2"}`}>
-                <div className="relative h-90 rounded-lg overflow-hidden shadow-lg">
+              <div className="md:col-span-7">
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brand-soft text-brand">
+                    {s.icon}
+                  </span>
+                  <h2 className="text-2xl font-semibold tracking-tight text-ink">
+                    {s.title}
+                  </h2>
+                </div>
+                <p className="mt-3 text-[15px] font-medium text-ink-soft">
+                  {s.short}
+                </p>
+                <p className="mt-5 leading-relaxed text-muted">{s.long[0]}</p>
+                <p className="mt-4 leading-relaxed text-muted">{s.long[1]}</p>
+              </div>
+              <div className="md:col-span-5">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-surface">
                   <NextImage
                     src={s.image}
                     alt={s.title}
                     fill
+                    sizes="(min-width: 1024px) 360px, (min-width: 768px) 40vw, 100vw"
                     className="object-cover"
                   />
                 </div>
               </div>
-
-              <div>
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center">
-                    {s.icon}
-                  </div>
-                  <h2 className="text-2xl font-bold text-foreground">
-                    {s.title}
-                  </h2>
-                </div>
-                <p className="text-muted-foreground mb-4">{s.long[0]}</p>
-                <p className="text-muted-foreground mb-4">{s.long[1]}</p>
-
-                <ul className="list-disc pl-5 space-y-2 text-muted-foreground mb-4">
-                  <li>Site survey & risk assessment</li>
-                  <li>Custom design & specification</li>
-                  <li>Professional installation and testing</li>
-                  <li>Commissioning report & certification</li>
-                  <li>Planned maintenance & emergency support</li>
-                </ul>
-                {/* 
-                <div className="flex items-center gap-3">
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-2 bg-red-600 text-white px-4 py-2 rounded-md font-semibold"
-                  >
-                    Contact Us
-                  </Link>
-                  <Link
-                    href="#training"
-                    className="inline-flex items-center gap-2 text-red-600 font-semibold"
-                  >
-                    See Training
-                  </Link>
-                </div> */}
-              </div>
-            </div>
+            </article>
           ))}
-        </section>
 
-        {/* Training Section */}
-        <section id="training" className="mt-20">
-          {/* Section Header */}
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+          {/* Training */}
+          <section
+            id="training"
+            className="mt-20 rounded-xl border border-line bg-surface p-6 md:p-10"
+          >
+            <h2 className="text-3xl font-semibold tracking-tight text-ink">
               Fire Safety Training Programs
             </h2>
-            <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+            <p className="mt-3 max-w-[60ch] text-lg text-muted">
               Equip your team with the knowledge and skills to respond
               effectively in critical situations
             </p>
-          </div>
 
-          {/* Training Info Card */}
-          <div className="bg-gradient-to-br from-red-50 to-orange-50 rounded-2xl p-8 md:p-12 border-2 border-red-200 shadow-lg mb-12">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-              {/* Image */}
-              <div className="relative h-80 rounded-xl overflow-hidden shadow-xl">
+            <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-2">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-white">
                 <NextImage
                   src="/images/home-training.jpg"
                   alt="Fire Safety Training"
                   fill
+                  sizes="(min-width: 1024px) 420px, 100vw"
                   className="object-cover"
                 />
               </div>
 
-              {/* Content */}
-              <div className="space-y-6">
-                <h3 className="text-2xl md:text-3xl font-bold text-foreground">
+              <div>
+                <h3 className="text-xl font-semibold text-ink">
                   Industry Training Programs
                 </h3>
-                <p className="text-base text-muted-foreground leading-relaxed">
+                <p className="mt-3 leading-relaxed text-muted">
                   We deliver practical, industry-focused fire safety training
                   designed to prepare your staff for real emergencies. Programs
                   are available for manufacturing facilities, commercial
                   properties, hospitality sites and institutional clients.
                 </p>
 
-                <div>
-                  <h4 className="text-lg font-bold text-foreground mb-3">
-                    What We Cover
-                  </h4>
-                  <ul className="space-y-2">
-                    {[
-                      "Fire risk awareness & legal responsibilities",
-                      "Fire extinguisher types, selection & hands-on use",
-                      "Evacuation procedures and assembly point management",
-                      "Use of hose reels and hydrant outlets",
-                      "Practical drills tailored to your site layout",
-                    ].map((item, index) => (
-                      <li key={index} className="flex items-start gap-3">
-                        <CheckCircle className="w-5 h-5 text-red-600 flex-shrink-0 mt-0.5" />
-                        <span className="text-muted-foreground">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <h4 className="mt-7 text-sm font-semibold text-ink">
+                  What We Cover
+                </h4>
+                <ul className="mt-3 space-y-2.5">
+                  {trainingTopics.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-3 text-[15px] text-ink-soft"
+                    >
+                      <Check
+                        className="mt-1 h-4 w-4 shrink-0 text-brand"
+                        strokeWidth={2.5}
+                      />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
 
-                <div className="bg-white/50 backdrop-blur-sm rounded-lg p-4 border border-red-200">
-                  <p className="text-sm text-muted-foreground">
-                    Courses can be run on-site at your facility or at our
-                    training centre. We tailor the length and content to your
-                    workforce — from short awareness sessions to full practical
-                    drills.
-                  </p>
-                </div>
+                <p className="mt-6 border-l-2 border-brand pl-4 text-sm leading-relaxed text-muted">
+                  Courses can be run on-site at your facility or at our training
+                  centre. We tailor the length and content to your workforce,
+                  from short awareness sessions to full practical drills.
+                </p>
 
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 bg-red-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-red-700 hover:scale-105 transition-all shadow-lg hover:shadow-xl"
-                >
-                  Book Training Session
-                  <ArrowRight className="w-5 h-5" />
-                </Link>
+                <div className="mt-8">
+                  <ButtonLink href="/contact" arrow>
+                    Book Training Session
+                  </ButtonLink>
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Training Videos */}
-          <div>
-            <div className="mb-8">
-              <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
+            {/* Training video */}
+            <div className="mt-12 border-t border-line pt-10">
+              <h3 className="text-xl font-semibold text-ink">
                 Training Videos
               </h3>
-              <p className="text-muted-foreground">
+              <p className="mt-2 text-muted">
                 Watch our recent on-site training sessions and practical
                 demonstrations
               </p>
-            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <a
                 href="https://youtu.be/_7FezXBCPaQ?si=3ZiOHTuRb-CSOfxd"
                 target="_blank"
                 rel="noreferrer"
-                className="group bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border-2 border-gray-200 hover:border-red-600"
+                className="group mt-6 grid grid-cols-1 items-center gap-6 sm:grid-cols-2"
               >
-                <div className="relative h-48 w-full overflow-hidden">
+                <div className="relative aspect-video overflow-hidden rounded-xl bg-ink">
                   <NextImage
                     src="https://img.youtube.com/vi/_7FezXBCPaQ/maxresdefault.jpg"
-                    alt="Training session 1"
+                    alt="Practical fire drill training video"
                     fill
-                    className="object-cover group-hover:scale-110 transition-transform duration-300"
+                    sizes="(min-width: 640px) 400px, 100vw"
+                    className="object-cover opacity-90 transition-opacity duration-300 group-hover:opacity-100"
                   />
-                  <div className="absolute inset-0 bg-black/40 group-hover:bg-black/30 transition-colors flex items-center justify-center">
-                    <div className="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <svg
-                        className="w-8 h-8 text-white ml-1"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                    </div>
-                  </div>
+                  <span className="absolute inset-0 flex items-center justify-center">
+                    <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-white/95 text-ink transition-transform duration-200 group-hover:scale-105">
+                      <Play
+                        className="ml-0.5 h-5 w-5 fill-current"
+                        strokeWidth={0}
+                      />
+                    </span>
+                  </span>
                 </div>
-                <div className="p-5">
-                  <h4 className="font-bold text-lg mb-2 group-hover:text-red-600 transition-colors">
+                <div>
+                  <h4 className="text-lg font-semibold text-ink transition-colors group-hover:text-brand">
                     Practical Fire Drill
                   </h4>
-                  <p className="text-sm text-muted-foreground">
+                  <p className="mt-1.5 text-[15px] text-muted">
                     Hands-on extinguisher and evacuation training demonstration
                   </p>
                 </div>
               </a>
-
-              {/* <a
-                href="https://youtu.be/_7FezXBCPaQ?si=3ZiOHTuRb-CSOfxd"
-                target="_blank"
-                rel="noreferrer"
-                className="group bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border-2 border-gray-200 hover:border-red-600"
-              >
-                <div className="relative h-48 w-full overflow-hidden">
-                  <NextImage
-                    src="https://img.youtube.com/vi/20Iu3dWlQKU/maxresdefault.jpg"
-                    alt="Training session 2"
-                    fill
-                    className="object-cover group-hover:scale-110 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-black/40 group-hover:bg-black/30 transition-colors flex items-center justify-center">
-                    <div className="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <svg
-                        className="w-8 h-8 text-white ml-1"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-                <div className="p-5">
-                  <h4 className="font-bold text-lg mb-2 group-hover:text-red-600 transition-colors">
-                    Factory Staff Training
-                  </h4>
-                  <p className="text-sm text-muted-foreground">
-                    Focused on hazard recognition and emergency response
-                    protocols
-                  </p>
-                </div>
-              </a>
-
-              <a
-                href="https://www.youtube.com/watch?v=mXksZPQl0Wo"
-                target="_blank"
-                rel="noreferrer"
-                className="group bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border-2 border-gray-200 hover:border-red-600"
-              >
-                <div className="relative h-48 w-full overflow-hidden">
-                  <NextImage
-                    src="https://img.youtube.com/vi/mXksZPQl0Wo/maxresdefault.jpg"
-                    alt="Training session 3"
-                    fill
-                    className="object-cover group-hover:scale-110 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-0 bg-black/40 group-hover:bg-black/30 transition-colors flex items-center justify-center">
-                    <div className="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <svg
-                        className="w-8 h-8 text-white ml-1"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-                <div className="p-5">
-                  <h4 className="font-bold text-lg mb-2 group-hover:text-red-600 transition-colors">
-                    Emergency Evacuation Drill
-                  </h4>
-                  <p className="text-sm text-muted-foreground">
-                    Large-scale evacuation and incident coordination procedures
-                  </p>
-                </div>
-              </a> */}
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* Contact info */}
-        <section className="mt-12 rounded-xl p-6 md:p-8 bg-red-50">
-          <div className="max-w-3xl mx-auto text-center">
-            <h4 className="text-xl font-bold mb-2">Get In Touch</h4>
-            <p className="text-muted-foreground mb-4">
-              For quotes, site surveys and training enquiries, contact our team.
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          {/* Contact */}
+          <section className="mt-16 grid grid-cols-1 gap-6 border-t border-line pt-12 md:grid-cols-2 md:items-end">
+            <div>
+              <h2 className="text-2xl font-semibold tracking-tight text-ink">
+                Get In Touch
+              </h2>
+              <p className="mt-2 text-muted">
+                For quotes, site surveys and training enquiries, contact our
+                team.
+              </p>
+              <p className="mt-1 text-sm text-muted">
+                Based in Kandy - we serve clients across Sri Lanka
+              </p>
+            </div>
+            <div className="flex flex-col gap-1 md:items-end">
               <a
                 href="tel:+94771202780"
-                className="text-lg font-semibold text-red-600"
+                className="text-xl font-semibold text-brand hover:text-brand-dark"
               >
                 077 120 2780
               </a>
               <a
                 href="mailto:info@newkandyfire.lk"
-                className="text-lg font-semibold"
+                className="text-lg font-medium text-ink hover:text-brand"
               >
                 info@newkandyfire.lk
               </a>
             </div>
-            <p className="text-sm text-muted-foreground mt-4">
-              Based in Kandy - we serve clients across Sri Lanka
-            </p>
-          </div>
-        </section>
-
-        <div className="mt-12 text-center">
-          <p className="text-sm text-muted-foreground">
-            Copyright ©{new Date().getFullYear()} New Kandy Fire. All Rights
-            Reserved
-          </p>
+          </section>
         </div>
       </div>
-    </main>
+    </>
   );
 }

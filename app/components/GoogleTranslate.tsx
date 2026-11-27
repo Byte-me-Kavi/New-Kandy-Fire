@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
-import { Globe } from "lucide-react";
+import { ChevronDown, Globe } from "lucide-react";
 
 const languages = [
   { code: "en", name: "English" },
@@ -155,39 +155,33 @@ export default function GoogleTranslate() {
       {/* Custom Language Selector */}
       <div className="relative inline-block">
         <button
+          type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="flex items-center gap-2 px-3 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:border-red-600 hover:text-red-600 transition-all duration-200"
+          aria-haspopup="listbox"
+          aria-expanded={isOpen}
+          className="flex h-7 items-center gap-1.5 rounded-lg px-2 text-[13px] font-medium text-ink-soft transition-colors hover:bg-white hover:text-ink"
         >
-          <Globe className="w-4 h-4" />
+          <Globe className="h-3.5 w-3.5" strokeWidth={2} />
           <span>{getLangName()}</span>
-          <svg
-            className={`w-4 h-4 transition-transform duration-200 ${
+          <ChevronDown
+            className={`h-3.5 w-3.5 transition-transform duration-200 ${
               isOpen ? "rotate-180" : ""
             }`}
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M19 14l-7 7m0 0l-7-7m7 7V3"
-            />
-          </svg>
+            strokeWidth={2}
+          />
         </button>
 
         {/* Dropdown Menu */}
         {isOpen && (
-          <div className="absolute right-0 mt-2 w-40 bg-white border border-gray-300 rounded-lg shadow-lg z-50">
+          <div className="absolute right-0 z-[60] mt-2 w-40 overflow-hidden rounded-lg border border-line bg-white py-1 shadow-[0_12px_32px_-12px_rgba(23,24,26,0.18)]">
             {languages.map((lang) => (
               <button
                 key={lang.code}
                 onClick={() => handleLanguageChange(lang.code)}
-                className={`w-full text-left px-4 py-2.5 text-sm font-medium transition-all duration-150 ${
+                className={`w-full px-3.5 py-2 text-left text-sm transition-colors ${
                   selectedLang === lang.code
-                    ? "bg-red-50 text-red-600 border-l-4 border-red-600"
-                    : "text-gray-700 hover:bg-gray-50 border-l-4 border-transparent"
+                    ? "font-medium text-brand"
+                    : "text-ink-soft hover:bg-surface hover:text-ink"
                 }`}
               >
                 {lang.name}

@@ -1,5 +1,10 @@
-import LoadingSpinner from "./components/LoadingSpinner";
+import RouteLoader from "./components/RouteLoader";
 
 export default function Loading() {
-  return <LoadingSpinner />;
+  return (
+    <>
+      <RouteLoader />
+      <div className="min-h-[60dvh]" aria-hidden="true" />
+    </>
+  );
 }

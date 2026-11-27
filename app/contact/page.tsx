@@ -2,7 +2,18 @@
 
 import { useState, useRef } from "react";
 import Script from "next/script";
-import { Phone, Mail, MapPin, Clock, Send, Building2 } from "lucide-react";
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Clock,
+  Send,
+  Building2,
+  CheckCircle2,
+  AlertCircle,
+  Siren,
+} from "lucide-react";
+import { PageHeader } from "../components/ui";
 
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -117,407 +128,353 @@ export default function ContactPage() {
     }
   };
 
+
+  const inputClass = (hasError?: string) =>
+    `w-full rounded-lg border bg-white px-3.5 py-2.5 text-[15px] text-ink placeholder:text-zinc-500 outline-none transition-[border-color,box-shadow] focus:ring-4 ${
+      hasError
+        ? "border-brand focus:border-brand focus:ring-brand/15"
+        : "border-zinc-300 hover:border-zinc-400 focus:border-ink focus:ring-ink/10"
+    }`;
+
+  const labelClass = "block text-sm font-medium text-ink";
+
+  const fieldError = (id: string, message?: string) =>
+    message ? (
+      <p id={id} className="mt-1.5 text-sm text-brand-dark">
+        {message}
+      </p>
+    ) : null;
+
   return (
-    <main className="min-h-screen bg-background">
-      {/* Hero Section */}
-      <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-900 via-red-900 to-gray-900">
-        <div className="max-w-5xl mx-auto text-center">
-          <div className="bg-white/5 backdrop-blur-sm rounded-2xl md:rounded-3xl p-8 md:p-16 border-2 border-white/10 space-y-6 md:space-y-8 hover:bg-white/10 hover:border-white/20 transition-all duration-500">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white text-balance">
-              Contact Us
-            </h1>
-            <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto text-pretty">
-              Get in touch for fire safety consultation, emergency service or
-              project inquiries
-            </p>
-          </div>
-        </div>
-      </section>
+    <>
+      <PageHeader
+        crumb="Contact"
+        title="Contact Us"
+        description="Get in touch for fire safety consultation, emergency service or project inquiries"
+      />
 
-      {/* Contact Info Cards */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-b mt-30 from-gray-50 to-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 -mt-32 mb-2">
-            <div className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow border-3 border-red-600">
-              <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mb-4">
-                <Mail className="w-6 h-6 text-red-600" />
-              </div>
-              <h3 className="text-sm font-semibold text-muted-foreground mb-2">
-                Email Address
-              </h3>
-              <a
-                href="mailto:info@newkandyfire.lk"
-                className="text-foreground font-semibold hover:text-red-600 transition-colors break-all"
-              >
-                info@newkandyfire.lk
-              </a>
-            </div>
-
-            <div className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow border-3 border-red-600">
-              <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mb-4">
-                <Phone className="w-6 h-6 text-red-600" />
-              </div>
-              <h3 className="text-sm font-semibold text-muted-foreground mb-2">
-                Phone Numbers
-              </h3>
-              <div className="space-y-1">
-                <a
-                  href="tel:+94771202777"
-                  className="block text-foreground font-semibold hover:text-blue-600 transition-colors"
-                >
-                  077 120 2777
-                </a>
-                <a
-                  href="tel:+94771202778"
-                  className="block text-foreground font-semibold hover:text-blue-600 transition-colors"
-                >
-                  077 120 2778
-                </a>
-                <a
-                  href="tel:+94717722626"
-                  className="block text-foreground font-semibold hover:text-blue-600 transition-colors"
-                >
-                  071 772 2626
-                </a>
-              </div>
-            </div>
-
-            <div className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow border-3 border-red-600">
-              <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mb-4">
-                <MapPin className="w-6 h-6 text-red-600" />
-              </div>
-              <h3 className="text-sm font-semibold text-muted-foreground mb-2">
-                Office Address
-              </h3>
-              <p className="text-foreground font-semibold">
-                335 A, Seelananda Mawatha, Kadangama, Kadugannawa
-              </p>
-            </div>
-
-            <div className="bg-white rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow border-3 border-red-600">
-              <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mb-4">
-                <Building2 className="w-6 h-6 text-red-600" />
-              </div>
-              <h3 className="text-sm font-semibold text-muted-foreground mb-2">
-                Registration Number
-              </h3>
-              <p className="text-foreground font-semibold">
-                මපස / ප්‍රාලේ / යනු / 6110
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact Form Section */}
-      <section className="py-10 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-8">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Send Us a Message
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              Fill out the form below and we&apos;ll get back to you as soon as
-              possible.
-            </p>
-          </div>
-
-          <div className="bg-gray-50 rounded-2xl p-8 md:p-12 shadow-lg">
-            <form noValidate onSubmit={handleSubmit} className="space-y-6">
-              {/* Web3Forms Access Key */}
-              <input
-                type="hidden"
-                name="access_key"
-                value="b97939ea-81c4-4ecf-b719-93bc130efc62"
-              />
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <section className="py-16 md:py-24">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
+          {/* Details */}
+          <aside className="lg:col-span-5">
+            <dl className="divide-y divide-line border-y border-line">
+              <div className="flex gap-4 py-6">
+                <Mail className="mt-0.5 h-5 w-5 shrink-0 text-brand" strokeWidth={1.75} />
                 <div>
-                  <label
-                    htmlFor="name"
-                    className="block text-sm font-semibold text-foreground mb-2"
-                  >
-                    Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    ref={nameRef}
-                    required
-                    className={`w-full px-4 py-3 rounded-lg border-2 ${
-                      errors.name
-                        ? "border-red-500 focus:border-red-600"
-                        : "border-gray-200 focus:border-red-600"
-                    } focus:ring-0 outline-none transition-colors`}
-                    placeholder="Kavindu Bandara"
-                  />
-                  {errors.name && (
-                    <p className="mt-1 text-sm text-red-600">{errors.name}</p>
-                  )}
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-sm font-semibold text-foreground mb-2"
-                  >
-                    Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    ref={emailRef}
-                    required
-                    className={`w-full px-4 py-3 rounded-lg border-2 ${
-                      errors.email
-                        ? "border-red-500 focus:border-red-600"
-                        : "border-gray-200 focus:border-red-600"
-                    } focus:ring-0 outline-none transition-colors`}
-                    placeholder="email@example.com"
-                  />
-                  {errors.email && (
-                    <p className="mt-1 text-sm text-red-600">{errors.email}</p>
-                  )}
+                  <dt className="text-sm text-muted">Email Address</dt>
+                  <dd className="mt-1">
+                    <a
+                      href="mailto:info@newkandyfire.lk"
+                      className="break-all text-lg font-medium text-ink transition-colors hover:text-brand"
+                    >
+                      info@newkandyfire.lk
+                    </a>
+                  </dd>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="flex gap-4 py-6">
+                <Phone className="mt-0.5 h-5 w-5 shrink-0 text-brand" strokeWidth={1.75} />
                 <div>
-                  <label
-                    htmlFor="phone"
-                    className="block text-sm font-semibold text-foreground mb-2"
-                  >
-                    Phone Number *
-                  </label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    ref={phoneRef}
-                    required
-                    className={`w-full px-4 py-3 rounded-lg border-2 ${
-                      errors.phone
-                        ? "border-red-500 focus:border-red-600"
-                        : "border-gray-200 focus:border-red-600"
-                    } focus:ring-0 outline-none transition-colors`}
-                    placeholder="077 123 4567"
-                  />
-                  {errors.phone && (
-                    <p className="mt-1 text-sm text-red-600">{errors.phone}</p>
-                  )}
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="company"
-                    className="block text-sm font-semibold text-foreground mb-2"
-                  >
-                    Company Name
-                  </label>
-                  <input
-                    type="text"
-                    id="company"
-                    name="company"
-                    className="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:border-red-600 focus:ring-0 outline-none transition-colors"
-                    placeholder="Your Company"
-                  />
+                  <dt className="text-sm text-muted">Phone Numbers</dt>
+                  <dd className="mt-1 space-y-0.5">
+                    {[
+                      ["tel:+94771202777", "077 120 2777"],
+                      ["tel:+94771202778", "077 120 2778"],
+                      ["tel:+94717722626", "071 772 2626"],
+                    ].map(([href, label]) => (
+                      <a
+                        key={href}
+                        href={href}
+                        className="block text-lg font-medium text-ink transition-colors hover:text-brand"
+                      >
+                        {label}
+                      </a>
+                    ))}
+                  </dd>
                 </div>
               </div>
 
+              <div className="flex gap-4 py-6">
+                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-brand" strokeWidth={1.75} />
+                <div>
+                  <dt className="text-sm text-muted">Office Address</dt>
+                  <dd className="mt-1 text-lg font-medium text-ink">
+                    335 A, Seelananda Mawatha, Kadangama, Kadugannawa
+                  </dd>
+                </div>
+              </div>
+
+              <div className="flex gap-4 py-6">
+                <Building2 className="mt-0.5 h-5 w-5 shrink-0 text-brand" strokeWidth={1.75} />
+                <div>
+                  <dt className="text-sm text-muted">Registration Number</dt>
+                  <dd className="mt-1 text-lg font-medium text-ink">
+                    මපස / ප්‍රාලේ / යනු / 6110
+                  </dd>
+                </div>
+              </div>
+
+              <div className="flex gap-4 py-6">
+                <Clock className="mt-0.5 h-5 w-5 shrink-0 text-brand" strokeWidth={1.75} />
+                <div className="flex-1">
+                  <dt className="text-sm text-muted">Business Hours</dt>
+                  <dd className="mt-2 space-y-1.5 text-[15px]">
+                    <div className="flex justify-between gap-4">
+                      <span className="text-ink">Monday - Friday</span>
+                      <span className="text-muted">8:00 AM - 5:00 PM</span>
+                    </div>
+                    <div className="flex justify-between gap-4">
+                      <span className="text-ink">Saturday</span>
+                      <span className="text-muted">9:00 AM - 1:00 PM</span>
+                    </div>
+                    <div className="flex justify-between gap-4">
+                      <span className="text-ink">Sunday</span>
+                      <span className="font-medium text-brand">Closed</span>
+                    </div>
+                  </dd>
+                </div>
+              </div>
+            </dl>
+
+            <div className="mt-6 flex gap-4 rounded-xl bg-brand-soft p-5">
+              <Siren className="mt-0.5 h-5 w-5 shrink-0 text-brand" strokeWidth={1.75} />
               <div>
-                <label
-                  htmlFor="subject"
-                  className="block text-sm font-semibold text-foreground mb-2"
-                >
-                  Subject *
-                </label>
-                <select
-                  id="subject"
-                  name="subject"
-                  ref={subjectRef}
-                  required
-                  className={`w-full px-4 py-3 rounded-lg border-2 ${
-                    errors.subject
-                      ? "border-red-500 focus:border-red-600"
-                      : "border-gray-200 focus:border-red-600"
-                  } focus:ring-0 outline-none transition-colors`}
-                >
-                  <option value="">Select a subject</option>
-                  <option value="quote">Request a Quote</option>
-                  <option value="installation">Fire System Installation</option>
-                  <option value="maintenance">Maintenance Service</option>
-                  <option value="training">Training Programs</option>
-                  <option value="inspection">Fire Safety Inspection</option>
-                  <option value="other">Other Inquiry</option>
-                </select>
-                {errors.subject && (
-                  <p className="mt-1 text-sm text-red-600">{errors.subject}</p>
-                )}
+                <p className="font-semibold text-ink">Emergency Service</p>
+                <p className="mt-0.5 text-[15px] text-ink-soft">
+                  Available 24/7 for urgent fire safety issues
+                </p>
               </div>
+            </div>
+          </aside>
 
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-semibold text-foreground mb-2"
-                >
-                  Message *
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  ref={messageRef}
-                  required
-                  rows={5}
-                  className={`w-full px-4 py-3 rounded-lg border-2 ${
-                    errors.message
-                      ? "border-red-500 focus:border-red-600"
-                      : "border-gray-200 focus:border-red-600"
-                  } focus:ring-0 outline-none transition-colors resize-none`}
-                  placeholder="Tell us about your fire safety needs..."
+          {/* Form */}
+          <div className="lg:col-span-7">
+            <div className="rounded-xl border border-line bg-white p-6 shadow-[0_1px_2px_rgba(23,24,26,0.04)] md:p-10">
+              <h2 className="text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+                Send Us a Message
+              </h2>
+              <p className="mt-2 text-muted">
+                Fill out the form below and we&apos;ll get back to you as soon
+                as possible.
+              </p>
+
+              <form noValidate onSubmit={handleSubmit} className="mt-8 space-y-5">
+                {/* Web3Forms Access Key */}
+                <input
+                  type="hidden"
+                  name="access_key"
+                  value="b97939ea-81c4-4ecf-b719-93bc130efc62"
                 />
-                {errors.message && (
-                  <p className="mt-1 text-sm text-red-600">{errors.message}</p>
-                )}
-              </div>
 
-              {/* hCaptcha */}
-              <div>
-                <div className="h-captcha" data-captcha="true"></div>
-                {errors.captcha && (
-                  <p className="mt-2 text-sm text-red-600 font-semibold">
-                    {errors.captcha}
-                  </p>
-                )}
-              </div>
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="name" className={labelClass}>
+                      Full Name <span className="text-brand">*</span>
+                    </label>
+                    <div className="mt-2">
+                      <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        ref={nameRef}
+                        required
+                        autoComplete="name"
+                        aria-invalid={!!errors.name}
+                        aria-describedby={errors.name ? "name-error" : undefined}
+                        className={inputClass(errors.name)}
+                        placeholder="Kavindu Bandara"
+                      />
+                    </div>
+                    {fieldError("name-error", errors.name)}
+                  </div>
 
-              {submitStatus === "success" && (
-                <div className="bg-green-50 border-2 border-green-600 rounded-lg p-4">
-                  <p className="text-green-800 font-semibold">
-                    ✓ Message sent successfully! We&apos;ll get back to you
-                    soon.
-                  </p>
+                  <div>
+                    <label htmlFor="email" className={labelClass}>
+                      Email Address <span className="text-brand">*</span>
+                    </label>
+                    <div className="mt-2">
+                      <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        ref={emailRef}
+                        required
+                        autoComplete="email"
+                        aria-invalid={!!errors.email}
+                        aria-describedby={errors.email ? "email-error" : undefined}
+                        className={inputClass(errors.email)}
+                        placeholder="email@example.com"
+                      />
+                    </div>
+                    {fieldError("email-error", errors.email)}
+                  </div>
                 </div>
-              )}
 
-              {submitStatus === "error" && (
-                <div className="bg-red-50 border-2 border-red-600 rounded-lg p-4">
-                  <p className="text-red-800 font-semibold">
-                    ✗ Failed to send message. Please try again or contact us
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="phone" className={labelClass}>
+                      Phone Number <span className="text-brand">*</span>
+                    </label>
+                    <div className="mt-2">
+                      <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        ref={phoneRef}
+                        required
+                        autoComplete="tel"
+                        aria-invalid={!!errors.phone}
+                        aria-describedby={errors.phone ? "phone-error" : undefined}
+                        className={inputClass(errors.phone)}
+                        placeholder="077 123 4567"
+                      />
+                    </div>
+                    {fieldError("phone-error", errors.phone)}
+                  </div>
+
+                  <div>
+                    <label htmlFor="company" className={labelClass}>
+                      Company Name
+                    </label>
+                    <div className="mt-2">
+                      <input
+                        type="text"
+                        id="company"
+                        name="company"
+                        autoComplete="organization"
+                        className={inputClass()}
+                        placeholder="Your Company"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="subject" className={labelClass}>
+                    Subject <span className="text-brand">*</span>
+                  </label>
+                  <div className="mt-2">
+                    <select
+                      id="subject"
+                      name="subject"
+                      ref={subjectRef}
+                      required
+                      aria-invalid={!!errors.subject}
+                      aria-describedby={errors.subject ? "subject-error" : undefined}
+                      className={inputClass(errors.subject)}
+                    >
+                      <option value="">Select a subject</option>
+                      <option value="quote">Request a Quote</option>
+                      <option value="installation">Fire System Installation</option>
+                      <option value="maintenance">Maintenance Service</option>
+                      <option value="training">Training Programs</option>
+                      <option value="inspection">Fire Safety Inspection</option>
+                      <option value="other">Other Inquiry</option>
+                    </select>
+                  </div>
+                  {fieldError("subject-error", errors.subject)}
+                </div>
+
+                <div>
+                  <label htmlFor="message" className={labelClass}>
+                    Message <span className="text-brand">*</span>
+                  </label>
+                  <div className="mt-2">
+                    <textarea
+                      id="message"
+                      name="message"
+                      ref={messageRef}
+                      required
+                      rows={5}
+                      aria-invalid={!!errors.message}
+                      aria-describedby={errors.message ? "message-error" : undefined}
+                      className={`${inputClass(errors.message)} resize-y`}
+                      placeholder="Tell us about your fire safety needs..."
+                    />
+                  </div>
+                  {fieldError("message-error", errors.message)}
+                </div>
+
+                {/* hCaptcha */}
+                <div>
+                  <div className="h-captcha" data-captcha="true"></div>
+                  {fieldError("captcha-error", errors.captcha)}
+                </div>
+
+                {submitStatus === "success" && (
+                  <div
+                    role="status"
+                    className="flex items-start gap-3 rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-[15px] text-emerald-900"
+                  >
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" strokeWidth={1.75} />
+                    Message sent successfully! We&apos;ll get back to you soon.
+                  </div>
+                )}
+
+                {submitStatus === "error" && (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-3 rounded-lg border border-brand/30 bg-brand-soft p-4 text-[15px] text-brand-dark"
+                  >
+                    <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={1.75} />
+                    Failed to send message. Please try again or contact us
                     directly.
-                  </p>
-                </div>
-              )}
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full bg-red-600 text-white px-8 py-4 rounded-lg font-semibold hover:bg-red-700 transition-all disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-              >
-                {isSubmitting ? (
-                  <>
-                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                    Sending...
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-5 h-5" />
-                    Send Message
-                  </>
+                  </div>
                 )}
-              </button>
-            </form>
+
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-6 py-3.5 text-[15px] font-medium text-white transition-colors hover:bg-brand-dark active:translate-y-px disabled:cursor-not-allowed disabled:bg-zinc-400 sm:w-auto"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-4 w-4" strokeWidth={2} />
+                      Send Message
+                    </>
+                  )}
+                </button>
+              </form>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Map Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Find Us
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              Visit us at our office or call for directions
+      {/* Map */}
+      <section className="border-t border-line bg-surface py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+            <div>
+              <h2 className="text-3xl font-semibold tracking-tight text-ink">
+                Find Us
+              </h2>
+              <p className="mt-2 text-lg text-muted">
+                Visit us at our office or call for directions
+              </p>
+            </div>
+            <p className="text-[15px] text-ink-soft">
+              335 A, Seelananda Mawatha, Kadangama, Kadugannawa, Sri Lanka
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl overflow-hidden shadow-xl">
+          <div className="mt-8 overflow-hidden rounded-xl border border-line bg-white">
             <iframe
+              title="New Kandy Fire office location"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.2!2d80.5288!3d7.2571!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zN8KwMTUnMjUuNiJOIDgwwrAzMSc0My43IkU!5e0!3m2!1sen!2slk!4v1234567890"
               width="100%"
-              height="400"
+              height="440"
               style={{ border: 0 }}
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="w-full h-[500px]"
+              className="block h-[440px] w-full grayscale-[35%]"
             />
-          </div>
-          <p className="text-center text-sm text-muted-foreground mt-6">
-            335 A, Seelananda Mawatha, Kadangama, Kadugannawa, Sri Lanka
-          </p>
-        </div>
-      </section>
-
-      {/* Business Hours Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-red-50">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Business Hours
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              We&apos;re here to help during business hours and 24/7 for
-              emergencies
-            </p>
-          </div>
-
-          <div className="bg-white rounded-2xl shadow-xl p-8 md:p-12">
-            <div className="flex items-center justify-center gap-3 mb-8">
-              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
-                <Clock className="w-8 h-8 text-blue-600" />
-              </div>
-            </div>
-
-            <div className="space-y-6">
-              <div className="flex flex-col sm:flex-row justify-between items-center py-4 border-b-2 border-gray-100">
-                <span className="text-lg font-bold text-foreground mb-2 sm:mb-0">
-                  Monday - Friday
-                </span>
-                <span className="text-lg text-muted-foreground">
-                  8:00 AM - 5:00 PM
-                </span>
-              </div>
-              <div className="flex flex-col sm:flex-row justify-between items-center py-4 border-b-2 border-gray-100">
-                <span className="text-lg font-bold text-foreground mb-2 sm:mb-0">
-                  Saturday
-                </span>
-                <span className="text-lg text-muted-foreground">
-                  9:00 AM - 1:00 PM
-                </span>
-              </div>
-              <div className="flex flex-col sm:flex-row justify-between items-center py-4 border-b-2 border-gray-100">
-                <span className="text-lg font-bold text-foreground mb-2 sm:mb-0">
-                  Sunday
-                </span>
-                <span className="text-lg text-red-600 font-bold">Closed</span>
-              </div>
-
-              <div className="mt-8 p-6 bg-gradient-to-r from-red-50 to-blue-50 rounded-xl border-2 border-red-200">
-                <p className="text-center text-base text-foreground">
-                  <strong className="text-red-600 text-lg">
-                    🚨 Emergency Service:
-                  </strong>
-                  <br />
-                  <span className="text-lg">
-                    Available 24/7 for urgent fire safety issues
-                  </span>
-                </p>
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -527,6 +484,6 @@ export default function ContactPage() {
         src="https://web3forms.com/client/script.js"
         strategy="lazyOnload"
       />
-    </main>
+    </>
   );
 }

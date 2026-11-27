@@ -1,208 +1,169 @@
 import NextImage from "next/image";
-import Link from "next/link";
 import {
   Shield,
   Bell,
   Flame,
   AlertTriangle,
-  Award,
-  Target,
-  CheckCircle2,
-  Facebook,
-  Twitter,
-  Youtube,
+  Check,
 } from "lucide-react";
+import { ButtonLink, PageHeader } from "../components/ui";
+
+const ICON = { className: "h-5 w-5", strokeWidth: 1.75 } as const;
+
+const services = [
+  {
+    icon: <Shield {...ICON} />,
+    title: "Detection Service",
+    description:
+      "The quicker you know about the fire, the quicker you can fight the fire.",
+  },
+  {
+    icon: <Bell {...ICON} />,
+    title: "Alarm & Evacuation",
+    description:
+      "Protecting your people from fire means getting them away from the fire.",
+  },
+  {
+    icon: <Flame {...ICON} />,
+    title: "Extinguishing Services",
+    description:
+      "Protecting what matters. Extinguish the fire to protect people and places.",
+  },
+  {
+    icon: <AlertTriangle {...ICON} />,
+    title: "Danger Management",
+    description:
+      "Managing your building means managing your building's fire protection.",
+  },
+];
+
+const team = [
+  {
+    name: "Jayalal Wasalthilake",
+    role: "Managing Director",
+    image: "/images/team/director.jpg",
+  },
+  {
+    name: "Minidu Wasalthilaka",
+    role: "Board of Directors",
+    image: "/images/team/minidu.jpg",
+  },
+  {
+    name: "Nishanthi Wasalthilake",
+    role: "Board of Directors",
+    image: "/images/team/nishanthi.jpg",
+  },
+];
+
+const stats = [
+  { value: "10+", label: "Years of Experience" },
+  { value: "500+", label: "Projects Completed" },
+  { value: "100%", label: "Client Satisfaction" },
+  { value: "24/7", label: "Support Available" },
+];
+
+const highlights = [
+  "Certified Professionals",
+  "Quality Guaranteed",
+  "Nationwide Service",
+];
 
 export default function AboutPage() {
-  const services = [
-    {
-      icon: <Shield className="w-8 h-8" />,
-      title: "Detection Service",
-      description:
-        "The quicker you know about the fire, the quicker you can fight the fire.",
-      color: "text-blue-600",
-      bgColor: "bg-blue-50",
-    },
-    {
-      icon: <Bell className="w-8 h-8" />,
-      title: "Alarm & Evacuation",
-      description:
-        "Protecting your people from fire means getting them away from the fire.",
-      color: "text-orange-600",
-      bgColor: "bg-orange-50",
-    },
-    {
-      icon: <Flame className="w-8 h-8" />,
-      title: "Extinguishing Services",
-      description:
-        "Protecting what matters. Extinguish the fire to protect people and places.",
-      color: "text-red-600",
-      bgColor: "bg-red-50",
-    },
-    {
-      icon: <AlertTriangle className="w-8 h-8" />,
-      title: "Danger Management",
-      description:
-        "Managing your building means managing your building&apos;s fire protection.",
-      color: "text-yellow-600",
-      bgColor: "bg-yellow-50",
-    },
-  ];
-
-  const team = [
-    {
-      name: "Jayalal Wasalthilake",
-      role: "Managing Director",
-      image: "/images/team/director.jpg",
-      social: {
-        facebook: "#",
-        twitter: "#",
-        youtube: "https://www.youtube.com/@NewKandyFireOfficial",
-      },
-    },
-    {
-      name: "Minidu Wasalthilaka",
-      role: "Board of Directors",
-      image: "/images/team/minidu.jpg",
-      social: {
-        facebook: "#",
-        twitter: "#",
-        youtube: "https://www.youtube.com/@NewKandyFireOfficial",
-      },
-    },
-    {
-      name: "Nishanthi Wasalthilake",
-      role: "Board of Directors",
-      image: "/images/team/nishanthi.jpg",
-      social: {
-        facebook: "#",
-        twitter: "#",
-        youtube: "https://www.youtube.com/@NewKandyFireOfficial",
-      },
-    },
-  ];
-
-  const stats = [
-    { value: "08+", label: "Years of Experience" },
-    { value: "500+", label: "Projects Completed" },
-    { value: "100%", label: "Client Satisfaction" },
-    { value: "24/7", label: "Support Available" },
-  ];
-
   return (
-    <main className="min-h-screen bg-background">
-      {/* Hero Section */}
-      <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-900 via-red-900 to-gray-900">
-        <div className="max-w-5xl mx-auto text-center">
-          <div className="bg-white/5 backdrop-blur-sm rounded-2xl md:rounded-3xl p-8 md:p-16 border-2 border-white/10 space-y-6 md:space-y-8 hover:bg-white/10 hover:border-white/20 transition-all duration-500">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white text-balance">
-              About Us
-            </h1>
-            <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto text-pretty">
-              Your Trusted Fire Safety Partner Since 2015 Protecting Lives and
-              Property Across Sri Lanka
-            </p>
-          </div>
-        </div>
-      </section>
+    <>
+      <PageHeader
+        crumb="About Us"
+        title="About Us"
+        description="Your Trusted Fire Safety Partner Since 2015 Protecting Lives and Property Across Sri Lanka"
+      />
 
-      {/* Company Overview */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
-                Who We Are
-              </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                Our Company is managed according to the policy of good quality
-                and rigorous management. We are offering a wide range of
-                services including design consultation, supply, installation,
-                inspection, and commissioning.
-              </p>
-              <p className="text-lg text-muted-foreground leading-relaxed mb-6">
-                Since 2015, New Kandy Fire has been Sri Lanka&apos;s trusted
-                partner in fire safety solutions. We combine technical expertise
-                with a commitment to protecting lives and property across
-                industrial, commercial, and residential sectors.
-              </p>
-
-              <div className="flex flex-wrap gap-4">
-                <div className="flex items-center gap-2 text-green-600">
-                  <CheckCircle2 className="w-5 h-5" />
-                  <span className="font-semibold">Certified Professionals</span>
-                </div>
-                <div className="flex items-center gap-2 text-green-600">
-                  <CheckCircle2 className="w-5 h-5" />
-                  <span className="font-semibold">Quality Guaranteed</span>
-                </div>
-                <div className="flex items-center gap-2 text-green-600">
-                  <CheckCircle2 className="w-5 h-5" />
-                  <span className="font-semibold">Nationwide Service</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="relative h-96 rounded-2xl overflow-hidden shadow-2xl">
+      {/* Who we are */}
+      <section className="py-20 md:py-28">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-16 lg:px-8">
+          <div className="lg:col-span-7">
+            <div className="relative aspect-[3/2] overflow-hidden rounded-xl bg-surface">
               <NextImage
                 src="/images/home-team.jpg"
                 alt="New Kandy Fire Team"
                 fill
+                sizes="(min-width: 1024px) 700px, 100vw"
                 className="object-cover"
               />
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="py-12 bg-gray-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            {stats.map((stat, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-xl p-6 text-center shadow-md hover:shadow-lg transition-shadow"
-              >
-                <div className="text-3xl md:text-4xl font-bold text-red-600 mb-2">
-                  {stat.value}
-                </div>
-                <div className="text-sm text-muted-foreground">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Services Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              What We Do
+          <div className="lg:col-span-5">
+            <h2 className="text-3xl font-semibold tracking-tight text-ink md:text-[2.6rem] md:leading-[1.1]">
+              Who We Are
             </h2>
-            <p className="text-lg text-muted-foreground">
-              Comprehensive fire safety services tailored to your needs
+            <p className="mt-6 text-lg leading-relaxed text-muted">
+              Our Company is managed according to the policy of good quality and
+              rigorous management. We are offering a wide range of services
+              including design consultation, supply, installation, inspection,
+              and commissioning.
             </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {services.map((service, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-xl p-6 border-2 border-gray-200 hover:border-red-600 transition-all duration-300 shadow-md hover:shadow-lg group"
-              >
-                <div
-                  className={`w-16 h-16 ${service.bgColor} rounded-lg flex items-center justify-center ${service.color} mb-4 group-hover:scale-110 transition-transform`}
+            <p className="mt-4 text-lg leading-relaxed text-muted">
+              Since 2015, New Kandy Fire has been Sri Lanka&apos;s trusted
+              partner in fire safety solutions. We combine technical expertise
+              with a commitment to protecting lives and property across
+              industrial, commercial, and residential sectors.
+            </p>
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+              {highlights.map((h) => (
+                <li
+                  key={h}
+                  className="inline-flex items-center gap-2 text-[15px] font-medium text-ink"
                 >
+                  <Check className="h-4 w-4 text-brand" strokeWidth={2.5} />
+                  {h}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="border-y border-line bg-surface">
+        <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-y-8 px-4 py-10 sm:px-6 md:grid-cols-4 lg:px-8">
+          {stats.map((s) => (
+            <div key={s.label}>
+              <dt className="sr-only">{s.label}</dt>
+              <dd className="text-4xl font-semibold tracking-tight text-ink">
+                {s.value}
+              </dd>
+              <dd className="mt-1 text-sm text-muted">{s.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* What we do */}
+      <section className="py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-semibold tracking-tight text-ink md:text-[2.6rem] md:leading-[1.1]">
+            What We Do
+          </h2>
+          <p className="mt-4 max-w-xl text-lg text-muted">
+            Comprehensive fire safety services tailored to your needs
+          </p>
+
+          <div className="mt-12 grid grid-cols-1 overflow-hidden rounded-xl border border-line md:grid-cols-2">
+            {services.map((service, i) => (
+              <div
+                key={service.title}
+                className={`bg-white p-8 md:p-10 ${
+                  i > 0 ? "border-t border-line" : ""
+                } ${i === 1 ? "md:border-t-0" : ""} ${
+                  i % 2 === 1 ? "md:border-l md:border-line" : ""
+                }`}
+              >
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brand-soft text-brand">
                   {service.icon}
-                </div>
-                <h3 className="text-xl font-bold text-foreground mb-3">
+                </span>
+                <h3 className="mt-6 text-xl font-semibold text-ink">
                   {service.title}
                 </h3>
-                <p className="text-muted-foreground leading-relaxed">
+                <p className="mt-2 max-w-[44ch] leading-relaxed text-muted">
                   {service.description}
                 </p>
               </div>
@@ -212,148 +173,92 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gray-50">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-white rounded-xl p-8 shadow-md">
-              <div className="w-14 h-14 bg-red-100 rounded-full flex items-center justify-center mb-4">
-                <Target className="w-8 h-8 text-red-600" />
-              </div>
-              <h3 className="text-2xl font-bold text-foreground mb-4">
-                Our Mission
-              </h3>
-              <p className="text-muted-foreground leading-relaxed">
-                To provide innovative, reliable, and cost-effective fire safety
-                solutions that protect lives, property, and the environment. We
-                strive to exceed industry standards through continuous
-                improvement and exceptional customer service.
-              </p>
-            </div>
-
-            <div className="bg-white rounded-xl p-8 shadow-md">
-              <div className="w-14 h-14 bg-blue-100 rounded-full flex items-center justify-center mb-4">
-                <Award className="w-8 h-8 text-blue-600" />
-              </div>
-              <h3 className="text-2xl font-bold text-foreground mb-4">
-                Our Vision
-              </h3>
-              <p className="text-muted-foreground leading-relaxed">
-                To be Sri Lanka&apos;s most trusted fire safety partner,
-                recognized for excellence in service delivery, technical
-                expertise, and commitment to safeguarding communities. We aim to
-                set new benchmarks in fire protection across all sectors.
-              </p>
-            </div>
+      <section className="bg-surface py-20 md:py-24">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 md:grid-cols-2 md:gap-16 lg:px-8">
+          <div className="border-l-2 border-brand pl-6 md:pl-8">
+            <h2 className="text-2xl font-semibold tracking-tight text-ink">
+              Our Mission
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted">
+              To provide innovative, reliable, and cost-effective fire safety
+              solutions that protect lives, property, and the environment. We
+              strive to exceed industry standards through continuous
+              improvement and exceptional customer service.
+            </p>
+          </div>
+          <div className="border-l-2 border-ink pl-6 md:pl-8">
+            <h2 className="text-2xl font-semibold tracking-tight text-ink">
+              Our Vision
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted">
+              To be Sri Lanka&apos;s most trusted fire safety partner,
+              recognized for excellence in service delivery, technical
+              expertise, and commitment to safeguarding communities. We aim to
+              set new benchmarks in fire protection across all sectors.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Team Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              Our Leadership Team
-            </h2>
-            <p className="text-lg text-muted-foreground">
-              Meet the experts behind New Kandy Fire
-            </p>
-          </div>
+      {/* Team */}
+      <section className="py-20 md:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-semibold tracking-tight text-ink md:text-[2.6rem] md:leading-[1.1]">
+            Our Leadership Team
+          </h2>
+          <p className="mt-4 max-w-xl text-lg text-muted">
+            Meet the experts behind New Kandy Fire
+          </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
-            {team.map((member, index) => (
-              <div
-                key={index}
-                className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 group"
-              >
-                <div className="relative h-72 w-full overflow-hidden">
+          <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {team.map((member) => (
+              <figure key={member.name}>
+                <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-surface">
                   <NextImage
                     src={member.image}
                     alt={member.name}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
+                    sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover object-top"
                   />
                 </div>
-
-                <div className="p-6 text-center">
-                  <h3 className="text-xl font-bold text-foreground mb-2">
+                <figcaption className="mt-4">
+                  <p className="text-lg font-semibold text-ink">
                     {member.name}
-                  </h3>
-                  <p className="text-red-600 font-semibold mb-4">
+                  </p>
+                  <p className="mt-0.5 text-[15px] text-muted">
                     {member.role}
                   </p>
-
-                  <div className="flex items-center justify-center gap-3">
-                    <a
-                      href={member.social.facebook}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="w-10 h-10 bg-[#1877F2] rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform"
-                      aria-label="Facebook"
-                    >
-                      <Facebook className="w-5 h-5" />
-                    </a>
-                    <a
-                      href={member.social.twitter}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="w-10 h-10 bg-[#1DA1F2] rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform"
-                      aria-label="Twitter"
-                    >
-                      <Twitter className="w-5 h-5" />
-                    </a>
-                    <a
-                      href={member.social.youtube}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="w-10 h-10 bg-[#FF0000] rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform"
-                      aria-label="YouTube"
-                    >
-                      <Youtube className="w-5 h-5" />
-                    </a>
-                  </div>
-                </div>
-              </div>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 text-white">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Partner With Us Today
-          </h2>
-          <p className="text-lg mb-8 opacity-90">
-            Experience the difference of working with Sri Lanka&apos;s leading
-            fire safety experts. Get a free consultation and discover how we can
-            protect what matters most to you.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-all"
-            >
+      {/* CTA */}
+      <section className="px-4 pb-20 sm:px-6 md:pb-28 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col gap-8 rounded-xl bg-ink px-6 py-12 text-white md:flex-row md:items-center md:justify-between md:px-12 md:py-14">
+          <div>
+            <h2 className="text-3xl font-semibold tracking-tight">
+              Partner With Us Today
+            </h2>
+            <p className="mt-3 max-w-2xl text-lg text-white/70">
+              Experience the difference of working with Sri Lanka&apos;s
+              leading fire safety experts. Get a free consultation and discover
+              how we can protect what matters most to you.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
+            <ButtonLink href="/contact" variant="inverse" arrow>
               Contact Us
-            </Link>
-            <Link
-              href="/services"
-              className="inline-flex items-center justify-center bg-white/10 backdrop-blur-sm text-white px-8 py-3 rounded-lg font-semibold hover:bg-white/20 transition-all border border-white/30"
-            >
+            </ButtonLink>
+            <ButtonLink href="/services" variant="ghostInverse">
               View Services
-            </Link>
+            </ButtonLink>
           </div>
         </div>
       </section>
-
-      {/* Footer */}
-      <div className="py-8 text-center bg-white">
-        <p className="text-sm text-muted-foreground">
-          Copyright ©{new Date().getFullYear()} New Kandy Fire. All Rights
-          Reserved
-        </p>
-      </div>
-    </main>
+    </>
   );
 }
